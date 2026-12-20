@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiabetesCare | Assessment</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">💙 DiabetesCare</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#about">About</a>
+    </div>
+    <a href="/" class="nav-button">Back to Home</a>
+</nav>
+
+<section class="assessment">
+    <div class="section-heading">
+        <span class="tag">PERSONAL HEALTH ASSESSMENT</span>
+        <h2>Diabetes Risk Assessment</h2>
+        <p>Enter your health information. Laboratory test results are optional.</p>
+    </div>
+
+    <form id="riskForm">
+
+        <div class="form-card">
+            <h3>01. Basic Information</h3>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="age">Age *</label>
+                    <input type="number" id="age" min="1" max="120" required placeholder="Enter your age">
+                </div>
+
+                <div class="form-group">
+                    <label for="sex">Sex *</label>
+                    <select id="sex" required>
+                        <option value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other / Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Height (cm) *</label>
+                    <input type="number" id="height" min="50" max="250" step="0.1" required placeholder="e.g. 170">
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight (kg) *</label>
+                    <input type="number" id="weight" min="10" max="350" step="0.1" required placeholder="e.g. 70">
+                </div>
+
+                <div class="form-group">
+                    <label for="waist">Waist Circumference (cm)</label>
+                    <input type="number" id="waist" min="30" max="200" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="bp">Systolic Blood Pressure (mmHg)</label>
+                    <input type="number" id="bp" min="50" max="300" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="diastolic_bp">Diastolic Blood Pressure (mmHg)</label>
+                    <input type="number" id="diastolic_bp" min="30" max="200" placeholder="Optional">
+                </div>
+
+                <div class="bmi-result" id="bmiResult">
+                    Your BMI will appear here.
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>02. Medical & Lifestyle Information</h3>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="family">Family History of Diabetes? *</label>
+                    <select id="family" required>
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                        <option value="unknown">Not sure</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="activity">Physical Activity *</label>
+                    <select id="activity" required>
+                        <option value="">Select</option>
+                        <option value="low">Low</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gestational">History of Gestational Diabetes?</label>
+                    <select id="gestational">
+                        <option value="">Not applicable / Not provided</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pcos">History of PCOS?</label>
+                    <select id="pcos">
+                        <option value="">Not applicable / Not provided</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="optional-heading">
+                <div>
+                    <h3>03. Additional Health Information</h3>
+                    <p>Optional values used by the V4 research model. Unknown numeric values can be left blank.</p>
+                </div>
+                <span class="optional-badge">OPTIONAL</span>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="ethanol">Alcohol consumption (grams of ethanol per week)</label>
+                    <input type="number" id="ethanol" min="0" max="2000" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="fatty_liver">Fatty liver diagnosed?</label>
+                    <select id="fatty_liver">
+                        <option value="">Unknown</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="exercise">Regular exercise?</label>
+                    <select id="exercise">
+                        <option value="">Unknown</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="smoking">Smoking status</label>
+                    <select id="smoking">
+                        <option value="">Unknown</option>
+                        <option value="1">Never</option>
+                        <option value="2">Past</option>
+                        <option value="3">Current</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="alt">ALT (IU/L)</label>
+                    <input type="number" id="alt" min="0" max="2000" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="ast">AST (IU/L)</label>
+                    <input type="number" id="ast" min="0" max="2000" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="ggt">GGT (IU/L)</label>
+                    <input type="number" id="ggt" min="0" max="3000" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="hdl">HDL cholesterol (mg/dL)</label>
+                    <input type="number" id="hdl" min="5" max="200" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="total_cholesterol">Total cholesterol (mg/dL)</label>
+                    <input type="number" id="total_cholesterol" min="30" max="700" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="triglycerides">Triglycerides (mg/dL)</label>
+                    <input type="number" id="triglycerides" min="10" max="3000" step="0.1" placeholder="Optional">
+                </div>
+            </div>
+
+            <p class="privacy-note">
+                Family history, PCOS, gestational diabetes and waist circumference are not inputs to the V4 model.
+            </p>
+        </div>
+
+        <div class="form-card">
+            <h3>04. Prediction Horizon</h3>
+            <div class="form-group">
+                <label for="horizon">Estimate risk over</label>
+                <select id="horizon" required>
+                    <option value="1">1 year</option>
+                    <option value="3" selected>3 years</option>
+                    <option value="5">5 years</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="optional-heading">
+                <div>
+                    <h3>05. Glucose Test Results</h3>
+                    <p>Enter these only if you have test results available.</p>
+                </div>
+                <span class="optional-badge">OPTIONAL</span>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="glucose">Fasting Blood Glucose (mg/dL)</label>
+                    <input type="number" id="glucose" min="20" max="700" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="hba1c">HbA1c (%)</label>
+                    <input type="number" id="hba1c" min="2" max="25" step="0.1" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="ogtt">2-hour OGTT (mg/dL)</label>
+                    <input type="number" id="ogtt" min="20" max="700" step="0.1" placeholder="Optional">
+                </div>
+            </div>
+
+            <p class="privacy-note">
+                You can leave the glucose test fields blank.
+            </p>
+        </div>
+
+        <div class="form-submit">
+            <p>* Required fields</p>
+            <button type="submit" class="primary-btn">
+                Submit Assessment →
+            </button>
+        </div>
+
+    </form>
+
+    <div id="submissionMessage" class="submission-message" hidden aria-live="polite">
+        <h3 id="resultTitle">Your estimated risk</h3>
+        <p id="resultValue"></p>
+        <p id="resultDetails"></p>
+        <p class="privacy-note">
+            Educational research prototype only. Not a medical diagnosis.
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    <h3>💙 DiabetesCare</h3>
+    <p>Early Diabetes Risk Prediction</p>
+    <small>Academic Project | 2026</small>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

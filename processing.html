@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiabetesCare | Processing</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .processing-content {
+            text-align: center;
+            max-width: 650px;
+            margin: 100px auto;
+            padding: 40px 20px;
+        }
+
+        .loader {
+            width: 55px;
+            height: 55px;
+            border: 5px solid #dceeff;
+            border-top: 5px solid #0866d9;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">💙 DiabetesCare</a>
+</nav>
+
+<section class="processing-content">
+    <span class="tag">PLEASE WAIT</span>
+    <h2>Analyzing Your Assessment</h2>
+    <div class="loader"></div>
+    <p id="processingMessage">
+        Your information is being processed by the V4 research model.
+    </p>
+</section>
+
+<footer>
+    <h3>💙 DiabetesCare</h3>
+    <p>Early Diabetes Risk Prediction</p>
+    <small>Academic Project | 2026</small>
+</footer>
+
+<script>
+async function processAssessment() {
+    const savedPayload = sessionStorage.getItem("diabetesPayload");
+
+    if (!savedPayload) {
+        window.location.href = "/assessment";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: savedPayload
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Prediction failed.");
+        }
+
+        sessionStorage.setItem("diabetesResult", JSON.stringify(data));
+        sessionStorage.removeItem("diabetesPayload");
+
+        window.location.href = "/results";
+
+    } catch (error) {
+        document.getElementById("processingMessage").textContent =
+            error.message;
+
+        const loader = document.querySelector(".loader");
+        loader.style.display = "none";
+
+        const message = document.getElementById("processingMessage");
+        message.innerHTML +=
+            '<br><br><a href="/assessment" class="primary-btn">Try Again</a>';
+    }
+}
+
+processAssessment();
+</script>
+<script src="/static/chatbot.js"></script>
+</body>
+</html>

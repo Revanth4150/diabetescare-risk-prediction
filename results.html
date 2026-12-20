@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiabetesCare | Prediction Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">💙 DiabetesCare</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/assessment">Assessment</a>
+    </div>
+    <a href="/assessment" class="nav-button">New Assessment</a>
+</nav>
+
+<section class="assessment">
+    <div class="section-heading">
+        <span class="tag">YOUR PREDICTION</span>
+        <h2>Assessment Results</h2>
+        <p>Your V4 research model prediction is ready.</p>
+    </div>
+
+    <div class="form-card" id="resultCard">
+        <h3 id="resultTitle">Estimated Diabetes Risk</h3>
+
+        <div class="bmi-result" style="font-size:32px; margin-bottom:25px;">
+            <span id="resultValue">--</span>
+        </div>
+
+        <p id="resultDetails"></p>
+
+        <p class="privacy-note" id="resultDisclaimer">
+            Educational research prototype only. Not a medical diagnosis.
+        </p>
+    </div>
+
+    <div class="form-submit">
+        <a href="/assessment" class="primary-btn">Try Again →</a>
+        <a href="/" class="secondary-btn">Back to Home</a>
+    </div>
+</section>
+
+<footer>
+    <h3>💙 DiabetesCare</h3>
+    <p>Early Diabetes Risk Prediction</p>
+    <small>Academic Project | 2026</small>
+</footer>
+
+<script>
+const savedResult = sessionStorage.getItem("diabetesResult");
+
+if (savedResult) {
+    const data = JSON.parse(savedResult);
+
+    document.getElementById("resultTitle").textContent =
+        `Estimated ${data.horizon_years}-year Diabetes Risk`;
+
+    document.getElementById("resultValue").textContent =
+        `${data.risk_percent.toFixed(2)}%`;
+
+    document.getElementById("resultDetails").textContent =
+        `The V4 research model estimated ${data.risk_percent.toFixed(2)}% risk over ${data.horizon_years} year(s). Model: ${data.model_version}.`;
+
+    document.getElementById("resultDisclaimer").textContent =
+        data.disclaimer;
+} else {
+    document.getElementById("resultCard").innerHTML =
+        "<h3>No prediction available</h3><p>Please complete the assessment first.</p>";
+}
+</script>
+<script src="/static/chatbot.js"></script>
+</body>
+</html>

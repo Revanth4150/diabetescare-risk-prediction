@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+lifelines
+joblib
+openpyxl
+matplotlib
+google-genai
+python-dotenv

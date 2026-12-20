@@ -1,0 +1,17 @@
+{
+    "version": "V4 leakage-safe spline Cox",
+    "participants": 15464,
+    "training_participants": 12371,
+    "testing_participants": 3093,
+    "training_events": 298,
+    "testing_events": 75,
+    "test_c_index": 0.9065769991149052,
+    "test_c_index_bootstrap_95ci": [
+        0.8691247815735347,
+        0.9394020330812385
+    ],
+    "bootstrap_successful_samples": 1000,
+    "features_after_transform": 34,
+    "convergence_warnings": [],
+    "note": "Research evaluation only. Not clinically validated; external validation is required."
+}
